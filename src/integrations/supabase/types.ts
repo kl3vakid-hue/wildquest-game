@@ -32,6 +32,7 @@ export type Database = {
           scientific_name: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           animal_name: string
           confidence?: number | null
@@ -97,6 +98,7 @@ export type Database = {
           species: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -138,21 +140,22 @@ export type Database = {
           created_at: string
           game_id: string
           id: string
-          rarity_limits: Json
+          rarity_limits: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_id: string
           id?: string
-          rarity_limits?: Json
+          rarity_limits?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
           created_at?: string
           game_id?: string
           id?: string
-          rarity_limits?: Json
+          rarity_limits?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: [
@@ -176,6 +179,7 @@ export type Database = {
           play_mode: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -206,6 +210,7 @@ export type Database = {
           name: string
           score: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           game_id: string
@@ -243,6 +248,7 @@ export type Database = {
           name: string
           score: number
         }
+        ComputedFields: never
         Insert: {
           avatar?: string | null
           created_at?: string
@@ -291,7 +297,7 @@ export type Database = {
           ai_scientific_name: string | null
           ai_species: string | null
           captured_at: string | null
-          checks: Json
+          checks: NonNullable<Json>
           claimed_animal_id: string | null
           claimed_animal_name: string | null
           created_at: string
@@ -312,13 +318,14 @@ export type Database = {
           species_match: boolean | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           ai_in_south_africa?: boolean | null
           ai_scientific_name?: string | null
           ai_species?: string | null
           captured_at?: string | null
-          checks?: Json
+          checks?: NonNullable<Json>
           claimed_animal_id?: string | null
           claimed_animal_name?: string | null
           created_at?: string
@@ -345,7 +352,7 @@ export type Database = {
           ai_scientific_name?: string | null
           ai_species?: string | null
           captured_at?: string | null
-          checks?: Json
+          checks?: NonNullable<Json>
           claimed_animal_id?: string | null
           claimed_animal_name?: string | null
           created_at?: string
@@ -416,6 +423,7 @@ export type Database = {
           verification_status: string
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ai_confidence?: number | null
           ai_species?: string | null
