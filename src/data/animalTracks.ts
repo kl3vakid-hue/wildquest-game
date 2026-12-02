@@ -5,6 +5,7 @@ import hyena from "@/assets/tracks/hyena.jpg";
 import impala from "@/assets/tracks/impala.jpg";
 import lion from "@/assets/tracks/lion.jpg";
 import leopardTortoise from "@/assets/tracks/leopard-tortoise.jpg";
+import { ANIMALS } from "@/data/animals";
 
 export const ANIMAL_TRACKS: Record<string, string> = {
   aardvark,
@@ -65,3 +66,154 @@ export const ANIMAL_TRACK_NOTES: Record<string, string> = {
   "lilac-breasted-roller": "Rarely seen on the ground — tiny prints with two toes forward and one back.",
   guineafowl: "Three-toed bird prints about 6 cm, in busy, crisscrossing flocks along roads.",
 };
+
+export type AnimalTrackKind =
+  | "cat"
+  | "canine"
+  | "hyena"
+  | "hoof"
+  | "elephant"
+  | "rhino"
+  | "hippo"
+  | "primate"
+  | "bird"
+  | "reptile"
+  | "snake"
+  | "tortoise"
+  | "paw"
+  | "unclassified";
+
+export interface AnimalTrackProfile {
+  kind: AnimalTrackKind;
+  note: string;
+  sizeCm: string | null;
+  source: "species" | "animal-group" | "unclassified";
+}
+
+const TRACK_KIND_BY_ID: Record<string, AnimalTrackKind> = {
+  leopard: "cat",
+  pangolin: "paw",
+  lion: "cat",
+  "wild-dog": "canine",
+  cheetah: "cat",
+  aardvark: "paw",
+  caracal: "cat",
+  "black-rhino": "rhino",
+  serval: "cat",
+  hyena: "hyena",
+  "honey-badger": "paw",
+  sable: "hoof",
+  roan: "hoof",
+  porcupine: "paw",
+  "white-rhino": "rhino",
+  crocodile: "reptile",
+  elephant: "elephant",
+  hippo: "hippo",
+  eland: "hoof",
+  jackal: "canine",
+  klipspringer: "hoof",
+  ostrich: "bird",
+  buffalo: "hoof",
+  nyala: "hoof",
+  waterbuck: "hoof",
+  giraffe: "hoof",
+  bushbuck: "hoof",
+  duiker: "hoof",
+  kudu: "hoof",
+  wildebeest: "hoof",
+  baboon: "primate",
+  zebra: "hoof",
+  vervet: "primate",
+  warthog: "hoof",
+  impala: "hoof",
+  "fishing-owl": "bird",
+  "black-mamba": "snake",
+  "rock-python": "snake",
+  chameleon: "reptile",
+  "ground-hornbill": "bird",
+  "saddle-billed-stork": "bird",
+  "puff-adder": "snake",
+  "kori-bustard": "bird",
+  "nile-monitor": "reptile",
+  "fish-eagle": "bird",
+  marabou: "bird",
+  "leopard-tortoise": "tortoise",
+  "lilac-breasted-roller": "bird",
+  guineafowl: "bird",
+};
+
+const ANIMAL_GROUP_NOTES: Partial<Record<AnimalTrackKind, string>> = {
+  cat: "General cat-group spoor: four rounded toes and a broad heel pad, usually without claw marks. This is a group-level guide, not a species-specific measurement.",
+  canine: "General dog-family spoor: four toes with claw marks and a triangular heel pad. Check the stride and print size before identifying the species.",
+  hyena: "General hyena-family spoor: four toes with blunt claw marks and a broad heel pad. This group-level sketch is not species-specific.",
+  hoof: "General cloven-hoof spoor: two separate halves with pointed front tips. Compare the size and stride with a local field guide to identify the species.",
+  elephant: "General elephant spoor: a very large, rounded foot with a curved row of small nail marks near the front edge.",
+  rhino: "General rhino spoor: a broad pad with three rounded toes visible at the front. Exact size and shape vary by species.",
+  hippo: "General hippo spoor: a broad pad with four toes spread around its front edge, often found on paths between water and grazing areas.",
+  primate: "General primate spoor: a hand-like print with five digits; the thumb placement and stride help distinguish species.",
+  bird: "General bird spoor: three forward toes and a shorter rear toe. Toe length and webbing vary widely between bird species.",
+  reptile: "General reptile spoor: small clawed feet often appear beside a tail or body-drag line. Exact toe count varies by species.",
+  snake: "Snakes leave no footprints. Look for a winding body trail in loose sand; the pattern changes with the way the snake moved.",
+  tortoise: "General tortoise spoor: short, clawed feet leave paired marks, sometimes with a faint shell or tail drag between them.",
+  paw: "General small-mammal spoor: a compact paw mark. This group-level sketch is not a confirmed species-specific track.",
+  unclassified:
+    "This AI-identified animal is not matched to a species-specific spoor record yet. The sketch is a general reference only; ask a local guide to confirm the track.",
+};
+
+const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+function inferTrackKind(name: string, scientificName?: string): AnimalTrackKind {
+  const label = `${name} ${scientificName ?? ""}`.toLowerCase();
+  if (/snake|serpent|mamba|python|adder|viper|cobra|boa\b/.test(label)) return "snake";
+  if (/tortoise|turtle|testudo|stigmochelys/.test(label)) return "tortoise";
+  if (/crocodile|alligator|caiman|monitor lizard|varanus|chameleon|lizard|gecko/.test(label))
+    return "reptile";
+  if (/bird|eagle|owl|stork|hornbill|bustard|roller|guineafowl|ostrich|falcon|vulture|weaver/.test(label))
+    return "bird";
+  if (/primate|monkey|baboon|vervet|ape|lemur|chimpanzee|gorilla/.test(label)) return "primate";
+  if (/elephant|loxodonta|elephas/.test(label)) return "elephant";
+  if (/rhinoceros|rhino|ceratotherium|diceros/.test(label)) return "rhino";
+  if (/hippo|hippopotamus/.test(label)) return "hippo";
+  if (/hyena|hyaena|crocuta|aardwolf|proteles/.test(label)) return "hyena";
+  if (/cat|leopard|lion|cheetah|serval|caracal|panthera|felis|acinonyx/.test(label)) return "cat";
+  if (/dog|jackal|wolf|fox|canid|canis|lycaon|vulpes|otocyon/.test(label)) return "canine";
+  if (/antelope|gazelle|kudu|impala|giraffe|buffalo|wildebeest|zebra|warthog|boar|deer|goat|sheep|eland|bovid|equid|hoof/.test(label))
+    return "hoof";
+  if (/mammal|rodent|badger|aardvark|pangolin|porcupine|squirrel|hare|rabbit|mongoose|otter/.test(label))
+    return "paw";
+  return "unclassified";
+}
+
+function extractSize(note: string): string | null {
+  const match = note.match(/\d+(?:[.–-]\d+)?\s*cm/i)?.[0];
+  return match?.replace(/\s+/g, " ") ?? null;
+}
+
+/** Supplies a species-specific guide where known and a cautious group guide for AI discoveries. */
+export function getAnimalTrackProfile(
+  id: string,
+  name: string,
+  scientificName?: string,
+): AnimalTrackProfile {
+  const normalizedName = normalize(name);
+  const normalizedId = normalize(id.replace(/^ai-/, ""));
+  const knownId = Object.keys(ANIMAL_TRACK_NOTES).find(
+    (candidate) => normalize(candidate) === normalizedId,
+  );
+  const namedKnownId = Object.keys(ANIMAL_TRACK_NOTES).find(
+    (candidate) => normalize(candidate) === normalizedName,
+  );
+  const namedKnownAnimal = ANIMALS.find((animal) => normalize(animal.name) === normalizedName);
+  const speciesId = knownId ?? namedKnownId ?? namedKnownAnimal?.id;
+  const note = speciesId ? ANIMAL_TRACK_NOTES[speciesId] : undefined;
+  const kind = (speciesId ? TRACK_KIND_BY_ID[speciesId] : undefined) ?? inferTrackKind(name, scientificName);
+  const source = note ? "species" : kind === "unclassified" ? "unclassified" : "animal-group";
+  const resolvedNote = note ?? ANIMAL_GROUP_NOTES[kind] ?? ANIMAL_GROUP_NOTES.unclassified ?? "";
+
+  return {
+    kind: kind ?? "unclassified",
+    note: resolvedNote,
+    sizeCm: extractSize(resolvedNote),
+    source,
+  };
+}

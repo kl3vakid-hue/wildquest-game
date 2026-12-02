@@ -6,7 +6,8 @@ import { ScreenShell } from "@/components/ScreenShell";
 import { ANIMALS, RARITY_ORDER, TOTAL_ANIMALS } from "@/data/animals";
 import { ANIMAL_FACTS } from "@/data/animalFacts";
 import { ANIMAL_PHOTOS } from "@/data/animalPhotos";
-import { ANIMAL_TRACK_NOTES, ANIMAL_TRACKS } from "@/data/animalTracks";
+import { AnimalTrackIllustration } from "@/components/AnimalTrackIllustration";
+import { ANIMAL_TRACK_NOTES, ANIMAL_TRACKS, getAnimalTrackProfile } from "@/data/animalTracks";
 import { Lightbulb, PawPrint, X } from "lucide-react";
 import { AI_ANIMAL_RARITY, isAiAnimalId } from "@/data/discovered";
 import { useGameSession } from "@/hooks/useGameSession";
@@ -30,6 +31,8 @@ export const Route = createFileRoute("/collection")({
         property: "og:description",
         content: "Unlock every Kruger mammal, bird and reptile to complete your safari checklist.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Collection,
@@ -40,6 +43,7 @@ function Collection() {
   const state = useGameSession();
   const [photos, setPhotos] = useState<Record<string, string>>({});
   const [aiFacts, setAiFacts] = useState<Record<string, string>>({});
+  const [aiScientificNames, setAiScientificNames] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<Animal | null>(null);
 
   useEffect(() => {
@@ -54,10 +58,14 @@ function Collection() {
         const rows = await listMyIdentifications(getDeviceId());
         const map: Record<string, string> = {};
         const facts: Record<string, string> = {};
+        const scientificNames: Record<string, string> = {};
         await Promise.all(
           rows.map(async (row) => {
-            if (!row.image_path) return;
             const key = row.animal_name.toLowerCase();
+            if (row.scientific_name && !scientificNames[key]) {
+              scientificNames[key] = row.scientific_name;
+            }
+            if (!row.image_path) return;
             const fact = row.interesting_facts?.[0];
             if (fact && !facts[key]) facts[key] = fact;
             if (map[key]) return;
@@ -68,6 +76,7 @@ function Collection() {
         if (!cancelled) {
           setPhotos(map);
           setAiFacts(facts);
+          setAiScientificNames(scientificNames);
         }
       } catch {
         /* photos are non-critical */
@@ -95,6 +104,13 @@ function Collection() {
   }, [state.mySightings]);
 
   const found = ANIMALS.filter((a) => state.verifiedAnimalIds.has(a.id)).length;
+  const trackProfile = selected
+    ? getAnimalTrackProfile(
+        selected.id,
+        selected.name,
+        aiScientificNames[selected.name.toLowerCase()],
+      )
+    : null;
 
   return (
     <ScreenShell
@@ -208,17 +224,30 @@ function Collection() {
                     Spoor · footprint
                   </p>
                 </div>
+                {trackProfile ? (
+                  <AnimalTrackIllustration
+                    animalName={selected.name}
+                    kind={trackProfile.kind}
+                    sizeCm={trackProfile.sizeCm}
+                  />
+                ) : null}
                 {ANIMAL_TRACKS[selected.id] ? (
                   <img
                     src={ANIMAL_TRACKS[selected.id]}
-                    alt={`${selected.name} footprint`}
+                    alt={`${selected.name} spoor reference photo`}
                     loading="lazy"
-                    className="mt-2 h-32 w-full rounded-xl object-cover"
+                    className="mt-2 h-24 w-full rounded-lg bg-background object-contain"
                   />
                 ) : null}
+                {trackProfile?.source !== "species" ? (
+                  <p className="mt-2 text-[10px] font-medium uppercase text-muted-foreground">
+                    {trackProfile?.source === "unclassified"
+                      ? "General spoor reference · species not matched"
+                      : "Animal-group spoor reference"}
+                  </p>
+                ) : null}
                 <p className="mt-2 text-sm text-foreground">
-                  {ANIMAL_TRACK_NOTES[selected.id] ??
-                    "Spoor not on record for this species yet — ask your guide to point it out."}
+                  {trackProfile?.note ?? ANIMAL_TRACK_NOTES[selected.id] ?? "Track guide not available."}
                 </p>
               </div>
             </div>

@@ -91,9 +91,9 @@ export async function submitSighting(input: SubmitInput): Promise<SubmitResult> 
 
   if (error) throw error;
 
-  let rawResponse: unknown = null;
+  let rawResponse: Json | null = null;
   try {
-    rawResponse = JSON.parse(outcome.raw);
+    rawResponse = JSON.parse(outcome.raw) as Json;
   } catch {
     rawResponse = { text: outcome.raw };
   }
@@ -120,7 +120,7 @@ export async function submitSighting(input: SubmitInput): Promise<SubmitResult> 
     decision: outcome.status,
     flags: outcome.flags,
     checks: outcome.checks as unknown as Json,
-    raw_response: rawResponse as Json,
+    raw_response: rawResponse ?? {},
   });
 
   await syncPlayerScore(input.playerId, input.gameId);
