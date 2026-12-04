@@ -28,6 +28,8 @@ export const Route = createFileRoute("/profile")({
         property: "og:description",
         content: "Manage your tracker name and rejoin your active WildQuest game.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Profile,

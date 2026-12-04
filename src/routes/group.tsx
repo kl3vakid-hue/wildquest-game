@@ -24,6 +24,8 @@ export const Route = createFileRoute("/group")({
         property: "og:description",
         content: "Track your group's combined score and recent wildlife sightings.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: GroupScreen,

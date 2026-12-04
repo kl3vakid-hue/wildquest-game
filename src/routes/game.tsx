@@ -26,6 +26,8 @@ export const Route = createFileRoute("/game")({
         property: "og:description",
         content: "Track your score and animals spotted while out on the drive.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Dashboard,

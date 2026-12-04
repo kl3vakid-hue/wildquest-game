@@ -21,6 +21,8 @@ export const Route = createFileRoute("/rankings")({
         property: "og:description",
         content: "See who is winning your safari with realtime leaderboards.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Rankings,

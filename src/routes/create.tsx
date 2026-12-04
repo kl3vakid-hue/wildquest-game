@@ -22,6 +22,8 @@ export const Route = createFileRoute("/create")({
         property: "og:description",
         content: "Start a new WildQuest safari and invite your group with a game code.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: CreateGame,

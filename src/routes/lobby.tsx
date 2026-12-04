@@ -22,6 +22,8 @@ export const Route = createFileRoute("/lobby")({
         property: "og:description",
         content: "Live lobby showing every player who has joined your safari.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Lobby,

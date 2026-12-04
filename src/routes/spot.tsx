@@ -36,6 +36,8 @@ export const Route = createFileRoute("/spot")({
         property: "og:description",
         content: "Photograph an animal and let AI verify your sighting before points are awarded.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Spot,

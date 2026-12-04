@@ -19,6 +19,8 @@ export const Route = createFileRoute("/")({
         content:
           "Log Big Five sightings, earn points by rarity and compete with your group on live leaderboards.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,

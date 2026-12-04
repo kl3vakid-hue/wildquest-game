@@ -206,12 +206,15 @@ export function getAnimalTrackProfile(
   const namedKnownAnimal = ANIMALS.find((animal) => normalize(animal.name) === normalizedName);
   const speciesId = knownId ?? namedKnownId ?? namedKnownAnimal?.id;
   const note = speciesId ? ANIMAL_TRACK_NOTES[speciesId] : undefined;
-  const kind = (speciesId ? TRACK_KIND_BY_ID[speciesId] : undefined) ?? inferTrackKind(name, scientificName);
-  const source = note ? "species" : kind === "unclassified" ? "unclassified" : "animal-group";
-  const resolvedNote = note ?? ANIMAL_GROUP_NOTES[kind] ?? ANIMAL_GROUP_NOTES.unclassified ?? "";
+  const kind =
+    (speciesId ? TRACK_KIND_BY_ID[speciesId] : undefined) ?? inferTrackKind(name, scientificName);
+  const resolvedKind: AnimalTrackKind = kind ?? "unclassified";
+  const source = note ? "species" : resolvedKind === "unclassified" ? "unclassified" : "animal-group";
+  const resolvedNote =
+    note ?? ANIMAL_GROUP_NOTES[resolvedKind] ?? ANIMAL_GROUP_NOTES.unclassified ?? "";
 
   return {
-    kind: kind ?? "unclassified",
+    kind: resolvedKind,
     note: resolvedNote,
     sizeCm: extractSize(resolvedNote),
     source,

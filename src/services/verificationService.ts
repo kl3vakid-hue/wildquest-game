@@ -97,6 +97,7 @@ export async function submitSighting(input: SubmitInput): Promise<SubmitResult> 
   } catch {
     rawResponse = { text: outcome.raw };
   }
+  const safeRawResponse: Exclude<Json, null> = rawResponse ?? {};
 
   await supabase.from("sighting_verifications").insert({
     sighting_id: sighting.id,
@@ -119,8 +120,8 @@ export async function submitSighting(input: SubmitInput): Promise<SubmitResult> 
     image_path: imagePath,
     decision: outcome.status,
     flags: outcome.flags,
-    checks: outcome.checks as unknown as Json,
-    raw_response: rawResponse ?? {},
+    checks: outcome.checks as unknown as Exclude<Json, null>,
+    raw_response: safeRawResponse,
   });
 
   await syncPlayerScore(input.playerId, input.gameId);

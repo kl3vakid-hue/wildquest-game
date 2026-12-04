@@ -20,6 +20,8 @@ export const Route = createFileRoute("/join")({
         property: "og:description",
         content: "Enter a game code and start spotting wildlife with your group.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: JoinGame,
