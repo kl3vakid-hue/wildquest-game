@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { Binoculars, PlusCircle, UserRound } from "lucide-react";
 import heroImage from "@/assets/hero-savanna.jpg";
 import { Button } from "@/components/Button";
+import { LanguageSelect } from "@/components/LanguageSelect";
+import { useLanguage } from "@/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,6 +30,7 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <main className="relative min-h-screen overflow-hidden">
@@ -39,6 +42,9 @@ function Home() {
         className="absolute inset-0 size-full object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background" />
+      <div className="absolute right-4 top-4 z-20">
+        <LanguageSelect compact />
+      </div>
 
       <div className="relative mx-auto flex min-h-screen max-w-md flex-col justify-end px-5 pb-12 pt-24">
         <motion.div
@@ -47,13 +53,13 @@ function Home() {
           transition={{ duration: 0.6 }}
         >
           <p className="display text-sm tracking-[0.35em] text-primary">
-            SOUTH AFRICAN WILDLIFE
+            {t("SOUTH AFRICAN WILDLIFE")}
           </p>
           <h1 className="display mt-2 text-6xl leading-none text-gold-gradient">
             WILDQUEST
           </h1>
           <p className="mt-3 max-w-xs text-base text-foreground/80">
-            Turn your game drive into a competition.
+            {t("Turn your game drive into a competition.")}
           </p>
         </motion.div>
 
@@ -64,13 +70,13 @@ function Home() {
           className="mt-10 space-y-3"
         >
           <Button onClick={() => navigate({ to: "/create" })}>
-            <PlusCircle className="size-5" /> Create Game
+            <PlusCircle className="size-5" /> {t("Create Game")}
           </Button>
           <Button variant="secondary" onClick={() => navigate({ to: "/join" })}>
-            <Binoculars className="size-5" /> Join Game
+            <Binoculars className="size-5" /> {t("Join Game")}
           </Button>
           <Button variant="ghost" onClick={() => navigate({ to: "/profile" })}>
-            <UserRound className="size-5" /> My Profile
+            <UserRound className="size-5" /> {t("My Profile")}
           </Button>
         </motion.div>
       </div>

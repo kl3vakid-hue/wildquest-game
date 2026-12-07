@@ -13,6 +13,7 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { setupOfflineSupport } from "../lib/pwa";
+import { LanguageProvider } from "@/i18n";
 
 // Runs as soon as the module loads on the client — not inside an effect — so
 // offline support never depends on React mounting (hydration timing on the
@@ -145,9 +146,11 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
-      <Toaster position="top-center" theme="dark" />
+      <LanguageProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+        <Toaster position="top-center" theme="dark" />
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }

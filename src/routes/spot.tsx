@@ -9,6 +9,7 @@ import { CaptureSheet, type CaptureSubmission } from "@/components/CaptureSheet"
 import { PointsBurst } from "@/components/PointsBurst";
 import { ScreenShell } from "@/components/ScreenShell";
 import { StatusBadge } from "@/components/StatusBadge";
+import { useLanguage } from "@/i18n";
 import { ANIMALS, RARITY_ORDER } from "@/data/animals";
 import { useGameSession } from "@/hooks/useGameSession";
 import { limitFor } from "@/lib/scoringRules";
@@ -45,6 +46,7 @@ export const Route = createFileRoute("/spot")({
 
 function Spot() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const state = useGameSession();
   const { q } = Route.useSearch();
   const [query, setQuery] = useState(q ?? "");
@@ -187,7 +189,7 @@ function Spot() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search animals…"
+          placeholder={t("Search animals…")}
           className="w-full rounded-2xl border border-border bg-input py-3 pl-10 pr-4 text-base text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
         />
       </div>
@@ -203,7 +205,7 @@ function Spot() {
                 : "border-border bg-secondary text-muted-foreground"
             }`}
           >
-            {option}
+            {t(option)}
           </button>
         ))}
       </div>
@@ -225,8 +227,7 @@ function Spot() {
         <div className="mt-4 flex items-start gap-2 rounded-2xl border border-border bg-secondary/50 p-3">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-primary" />
           <p className="text-xs text-muted-foreground">
-            Tap a species, then take a live photo. Only AI-verified sightings score points on the
-            leaderboard.
+            {t("Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.")}
           </p>
         </div>
       )}
@@ -247,7 +248,7 @@ function Spot() {
 
       {visible.length === 0 ? (
         <p className="mt-10 text-center text-sm text-muted-foreground">
-          No animals match that search.
+          {t("No animals match that search.")}
         </p>
       ) : null}
 
@@ -259,9 +260,9 @@ function Spot() {
           <Camera className="size-5" />
         </span>
         <span className="min-w-0">
-          <span className="block text-sm font-semibold text-foreground">Can&apos;t find your animal?</span>
+          <span className="block text-sm font-semibold text-foreground">{t("Can't find your animal?")}</span>
           <span className="block text-xs text-muted-foreground">
-            Take a photo and let AI identify the species.
+            {t("Take a photo and let AI identify the species.")}
           </span>
         </span>
       </Link>

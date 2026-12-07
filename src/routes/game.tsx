@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/Button";
 import { ScreenShell } from "@/components/ScreenShell";
 import { StatusBadge, toStatus } from "@/components/StatusBadge";
+import { useLanguage } from "@/i18n";
 import { TOTAL_ANIMALS } from "@/data/animals";
 import { useGameSession } from "@/hooks/useGameSession";
 import { endGame } from "@/services/gameService";
@@ -35,6 +36,7 @@ export const Route = createFileRoute("/game")({
 
 function Dashboard() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const state = useGameSession();
 
   useEffect(() => {
@@ -98,19 +100,19 @@ function Dashboard() {
         className="surface p-6 text-center"
       >
         <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">
-          {state.playMode === "groups" ? "Your Group Score" : "Your Score"}
+          {t(state.playMode === "groups" ? "Your Group Score" : "Your Score")}
         </p>
         <p className="display mt-1 text-7xl leading-none text-gold-gradient">
           {formatPoints(state.playMode === "groups" ? state.myGroupScore : state.myScore)}
         </p>
         {state.playMode === "groups" ? (
           <p className="mt-1 text-xs text-muted-foreground">
-            Team play — points go to {state.myGroup?.name ?? "your group"} ·{" "}
-            {formatPoints(state.myScore)} personal
+            {t("Team play — points go to")} {state.myGroup?.name ?? t("Group")} ·{" "}
+            {formatPoints(state.myScore)} {t("personal")}
           </p>
         ) : null}
         <p className="mt-3 text-sm text-muted-foreground">
-          Animals spotted: {found} / {TOTAL_ANIMALS}
+          {t("Animals spotted")}: {found} / {TOTAL_ANIMALS}
         </p>
         <div className="mt-3 h-2 overflow-hidden rounded-full bg-secondary">
           <motion.div
@@ -123,15 +125,15 @@ function Dashboard() {
       </motion.section>
 
       <section className="mt-6">
-        <h2 className="mb-2 text-sm text-muted-foreground">Safari feed</h2>
+        <h2 className="mb-2 text-sm text-muted-foreground">{t("Safari feed")}</h2>
         <div className="grid grid-cols-2 gap-2">
           <select
             value={playerFilter}
             onChange={(e) => setPlayerFilter(e.target.value)}
-            aria-label="Filter by player"
+            aria-label={t("Filter by player")}
             className="w-full truncate rounded-xl border border-border bg-input px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
           >
-            <option value="all">All players</option>
+            <option value="all">{t("All players")}</option>
             {feedPlayers.map((player) => (
               <option key={player.id} value={player.id}>
                 {player.name}
@@ -142,10 +144,10 @@ function Dashboard() {
           <select
             value={animalFilter}
             onChange={(e) => setAnimalFilter(e.target.value)}
-            aria-label="Filter by animal"
+            aria-label={t("Filter by animal")}
             className="w-full truncate rounded-xl border border-border bg-input px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none"
           >
-            <option value="all">All animals</option>
+            <option value="all">{t("All animals")}</option>
             {feedAnimals.map((name) => (
               <option key={name} value={name}>
                 {name}
@@ -155,8 +157,8 @@ function Dashboard() {
         </div>
         <div className="mt-2 flex gap-2">
           {[
-            { label: "Newest first", value: true },
-            { label: "Oldest first", value: false },
+            { label: t("Newest first"), value: true },
+            { label: t("Oldest first"), value: false },
           ].map((option) => (
             <button
               key={String(option.value)}
@@ -174,8 +176,8 @@ function Dashboard() {
         {feed.length === 0 ? (
           <p className="mt-3 text-sm text-muted-foreground">
             {state.sightings.length === 0
-              ? "No sightings yet — be the first to spot something."
-              : "No sightings match those filters."}
+              ? t("No sightings yet — be the first to spot something.")
+              : t("No sightings match those filters.")}
           </p>
         ) : (
           <ul className="mt-3 space-y-2">
@@ -191,7 +193,7 @@ function Dashboard() {
                     <span className="min-w-0">
                       <span className="block truncate font-semibold">{sighting.animal_name}</span>
                       <span className="block truncate text-xs text-muted-foreground">
-                        {player?.name ?? "someone"}
+                        {player?.name ?? t("someone")}
                         {player?.id === state.me?.id ? " (you)" : ""} ·{" "}
                         {formatTime(sighting.created_at)}
                       </span>
@@ -207,29 +209,29 @@ function Dashboard() {
 
       <div className="mt-5 space-y-3">
         <Button onClick={() => navigate({ to: "/spot" })}>
-          <Binoculars className="size-6" /> Spot Animal
+          <Binoculars className="size-6" /> {t("Spot Animal")}
         </Button>
         <div className="grid grid-cols-2 gap-3">
           <Button variant="secondary" onClick={() => navigate({ to: "/rankings" })}>
-            <Trophy className="size-5" /> Ranks
+            <Trophy className="size-5" /> {t("Ranks")}
           </Button>
           <Button variant="secondary" onClick={() => navigate({ to: "/collection" })}>
-            <BookMarked className="size-5" /> Collection
+            <BookMarked className="size-5" /> {t("Collection")}
           </Button>
         </div>
         <Button variant="ghost" onClick={() => navigate({ to: "/group" })}>
-          <Users className="size-5" /> Group
+          <Users className="size-5" /> {t("Group")}
         </Button>
         <Button variant="ghost" onClick={() => navigate({ to: "/progress" })}>
-          <Award className="size-5" /> Progress & Achievements
+          <Award className="size-5" /> {t("Progress & Achievements")}
         </Button>
         <Button variant="ghost" onClick={() => navigate({ to: "/identify" })}>
-          <Camera className="size-5" /> Can't find your animal?
+          <Camera className="size-5" /> {t("Can't find your animal?")}
         </Button>
 
         {state.isHost ? (
           <Button variant="ghost" onClick={() => navigate({ to: "/admin" })}>
-            <ShieldAlert className="size-5" /> Host Dashboard
+            <ShieldAlert className="size-5" /> {t("Host Dashboard")}
           </Button>
         ) : null}
 
@@ -237,13 +239,13 @@ function Dashboard() {
           <Button
             variant="danger"
             onClick={() => {
-              if (!window.confirm("End the game for everyone?")) return;
+              if (!window.confirm(t("End the game for everyone?"))) return;
               endGame(state.game!.id)
                 .then(() => navigate({ to: "/results" }))
-                .catch(() => toast.error("Could not end the game"));
+                .catch(() => toast.error(t("Could not end the game")));
             }}
           >
-            <Flag className="size-5" /> End Game
+            <Flag className="size-5" /> {t("End Game")}
           </Button>
         ) : null}
       </div>

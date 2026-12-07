@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Binoculars, Compass, Trophy, Users, BookMarked } from "lucide-react";
+import { useLanguage } from "@/i18n";
 
 const ITEMS = [
   { to: "/game", label: "Home", Icon: Compass },
@@ -10,6 +11,8 @@ const ITEMS = [
 ] as const;
 
 export function BottomNav() {
+  const { t } = useLanguage();
+
   return (
     <nav className="safe-area-bottom fixed inset-x-0 bottom-0 z-40 border-t border-border bg-popover/95 backdrop-blur">
       <ul className="mx-auto flex max-w-md items-stretch justify-between px-2">
@@ -21,7 +24,7 @@ export function BottomNav() {
               activeProps={{ className: "!text-primary" }}
             >
               <Icon className="size-6" strokeWidth={1.8} />
-              {label}
+              {t(label)}
             </Link>
           </li>
         ))}
