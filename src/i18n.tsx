@@ -32,7 +32,7 @@ const CATALOGS: Partial<Record<LanguageCode, Readonly<Record<string, string>>>> 
     "Progress & Achievements": "Vordering en prestasies", "Can't find your animal?": "Kry jy nie jou dier nie?", "Host Dashboard": "Gasheer-paneel", "End the game for everyone?": "Beëindig die speletjie vir almal?", "Could not end the game": "Kon nie die speletjie beëindig nie", "End Game": "Beëindig speletjie",
     "Search animals…": "Soek diere…", All: "Alles", "Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.": "Kies 'n spesie en neem 'n regstreekse foto. Slegs KI-geverifieerde waarnemings verdien ranglyspunte.", "No animals match that search.": "Geen diere pas by dié soektog nie.", "Take a photo and let AI identify the species.": "Neem 'n foto en laat KI die spesie identifiseer.",
     Offline: "Vanlyn", "everything you do is saved on your phone": "alles wat jy doen, word op jou foon gestoor", "Syncing": "Sinkroniseer", "offline sighting": "vanlyn-waarneming", "offline sightings": "vanlyn-waarnemings", waiting: "wag", "Scores last updated": "Tellings laas opgedateer",
-    "Spot Animal": "Soek dier", "Live Rankings": "Regstreekse ranglys", "My Collection": "My versameling", "My Group": "My groep", "Identify an Animal": "Identifiseer 'n dier",
+    "Live Rankings": "Regstreekse ranglys", "My Collection": "My versameling", "My Group": "My groep", "Identify an Animal": "Identifiseer 'n dier", Progress: "Vordering",
   },
   zu: {
     Home: "Ekhaya", Spot: "Bona", Rankings: "Amazinga", Collection: "Iqoqo", Group: "Iqembu",
@@ -47,7 +47,7 @@ const CATALOGS: Partial<Record<LanguageCode, Readonly<Record<string, string>>>> 
     "Progress & Achievements": "Inqubekelaphambili nezimpumelelo", "Can't find your animal?": "Awusitholi isilwane sakho?", "Host Dashboard": "Iphaneli yomphathi", "End the game for everyone?": "Uqede umdlalo wawo wonke umuntu?", "Could not end the game": "Umdlalo awuqedwanga", "End Game": "Qeda umdlalo",
     "Search animals…": "Sesha izilwane…", All: "Konke", "Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.": "Khetha uhlobo lwesilwane bese uthatha isithombe esibukhoma. Okubonwe okuqinisekiswe yi-AI kuphela okuthola amaphuzu.", "No animals match that search.": "Azikho izilwane ezihambisana nalolo sesho.", "Take a photo and let AI identify the species.": "Thatha isithombe bese i-AI ihlonza uhlobo lwesilwane.",
     Offline: "Awuxhunyiwe", "everything you do is saved on your phone": "konke okwenzayo kugcinwa ocingweni lwakho", "Syncing": "Kuyavumelaniswa", "offline sighting": "okubonwe ngaphandle kwe-inthanethi", "offline sightings": "okubonwe ngaphandle kwe-inthanethi", waiting: "kulindile", "Scores last updated": "Amaphuzu agcine ukubuyekezwa",
-    "Live Rankings": "Amazinga abukhoma", "My Collection": "Iqoqo lami", "My Group": "Iqembu lami", "Identify an Animal": "Thola uhlobo lwesilwane",
+    "Live Rankings": "Amazinga abukhoma", "My Collection": "Iqoqo lami", "My Group": "Iqembu lami", "Identify an Animal": "Thola uhlobo lwesilwane", Progress: "Inqubekelaphambili",
   },
   xh: {
     Home: "Ekhaya", Spot: "Bona", Rankings: "Amanqanaba", Collection: "Ingqokelela", Group: "Iqela",
@@ -62,7 +62,7 @@ const CATALOGS: Partial<Record<LanguageCode, Readonly<Record<string, string>>>> 
     "Progress & Achievements": "Inkqubela nempumelelo", "Can't find your animal?": "Awusifumani isilwanyana sakho?", "Host Dashboard": "Iphaneli yomququzeleli", "End the game for everyone?": "Ugqibe umdlalo wabo bonke?", "Could not end the game": "Akukwazekanga ukugqiba umdlalo", "End Game": "Gqiba umdlalo",
     "Search animals…": "Khangela izilwanyana…", All: "Zonke", "Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.": "Khetha uhlobo lwesilwanyana uze uthathe ifoto ephilayo. Zibonwa eziqinisekiswe yi-AI kuphela ezifumana amanqaku.", "No animals match that search.": "Akukho zilwanyana zihambelana nolo phando.", "Take a photo and let AI identify the species.": "Thatha ifoto uze uvumele i-AI ichonge uhlobo lwesilwanyana.",
     Offline: "Awukho kwi-intanethi", "everything you do is saved on your phone": "yonke into oyenzayo igcinwa kwifowuni yakho", "Syncing": "Iyadityaniswa", "offline sighting": "into ebonwe ngaphandle kwe-intanethi", "offline sightings": "izinto ezibonwe ngaphandle kwe-intanethi", waiting: "ilindile", "Scores last updated": "Amanqaku agqityelwe ukuhlaziywa",
-    "Live Rankings": "Amanqanaba aphilayo", "My Collection": "Ingqokelela yam", "My Group": "Iqela lam", "Identify an Animal": "Chonga isilwanyana",
+    "Live Rankings": "Amanqanaba aphilayo", "My Collection": "Ingqokelela yam", "My Group": "Iqela lam", "Identify an Animal": "Chonga isilwanyana", Progress: "Inkqubela",
   },
   es: {
     Home: "Inicio", Spot: "Avistar", Rankings: "Clasificación", Collection: "Colección", Group: "Grupo",
@@ -77,7 +77,7 @@ const CATALOGS: Partial<Record<LanguageCode, Readonly<Record<string, string>>>> 
     "Progress & Achievements": "Progreso y logros", "Can't find your animal?": "¿No encuentras tu animal?", "Host Dashboard": "Panel del anfitrión", "End the game for everyone?": "¿Terminar la partida para todos?", "Could not end the game": "No se pudo terminar la partida", "End Game": "Terminar partida",
     "Search animals…": "Buscar animales…", All: "Todos", "Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.": "Elige una especie y toma una foto en directo. Solo los avistamientos verificados por IA suman puntos.", "No animals match that search.": "Ningún animal coincide con la búsqueda.", "Take a photo and let AI identify the species.": "Toma una foto y deja que la IA identifique la especie.",
     Offline: "Sin conexión", "everything you do is saved on your phone": "todo lo que hagas se guarda en tu teléfono", "Syncing": "Sincronizando", "offline sighting": "avistamiento sin conexión", "offline sightings": "avistamientos sin conexión", waiting: "pendientes", "Scores last updated": "Puntuaciones actualizadas",
-    "Live Rankings": "Clasificación en directo", "My Collection": "Mi colección", "My Group": "Mi grupo", "Identify an Animal": "Identificar un animal",
+    "Live Rankings": "Clasificación en directo", "My Collection": "Mi colección", "My Group": "Mi grupo", "Identify an Animal": "Identificar un animal", Progress: "Progreso",
   },
   fr: {
     Home: "Accueil", Spot: "Observer", Rankings: "Classement", Collection: "Collection", Group: "Groupe",
@@ -92,7 +92,7 @@ const CATALOGS: Partial<Record<LanguageCode, Readonly<Record<string, string>>>> 
     "Progress & Achievements": "Progression et succès", "Can't find your animal?": "Vous ne trouvez pas votre animal ?", "Host Dashboard": "Tableau de l’hôte", "End the game for everyone?": "Terminer la partie pour tout le monde ?", "Could not end the game": "Impossible de terminer la partie", "End Game": "Terminer la partie",
     "Search animals…": "Rechercher des animaux…", All: "Tout", "Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.": "Choisissez une espèce, puis prenez une photo en direct. Seules les observations vérifiées par l’IA rapportent des points.", "No animals match that search.": "Aucun animal ne correspond à cette recherche.", "Take a photo and let AI identify the species.": "Prenez une photo et laissez l’IA identifier l’espèce.",
     Offline: "Hors ligne", "everything you do is saved on your phone": "tout ce que vous faites est enregistré sur votre téléphone", "Syncing": "Synchronisation", "offline sighting": "observation hors ligne", "offline sightings": "observations hors ligne", waiting: "en attente", "Scores last updated": "Scores mis à jour",
-    "Live Rankings": "Classement en direct", "My Collection": "Ma collection", "My Group": "Mon groupe", "Identify an Animal": "Identifier un animal",
+    "Live Rankings": "Classement en direct", "My Collection": "Ma collection", "My Group": "Mon groupe", "Identify an Animal": "Identifier un animal", Progress: "Progression",
   },
   pt: {
     Home: "Início", Spot: "Avistar", Rankings: "Classificação", Collection: "Coleção", Group: "Grupo",
@@ -107,7 +107,7 @@ const CATALOGS: Partial<Record<LanguageCode, Readonly<Record<string, string>>>> 
     "Progress & Achievements": "Progresso e conquistas", "Can't find your animal?": "Não encontrou seu animal?", "Host Dashboard": "Painel do anfitrião", "End the game for everyone?": "Encerrar o jogo para todos?", "Could not end the game": "Não foi possível encerrar o jogo", "End Game": "Encerrar jogo",
     "Search animals…": "Buscar animais…", All: "Todos", "Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.": "Escolha uma espécie e tire uma foto ao vivo. Só avistamentos verificados por IA valem pontos.", "No animals match that search.": "Nenhum animal corresponde à busca.", "Take a photo and let AI identify the species.": "Tire uma foto e deixe a IA identificar a espécie.",
     Offline: "Sem conexão", "everything you do is saved on your phone": "tudo o que você fizer será salvo no seu celular", "Syncing": "Sincronizando", "offline sighting": "avistamento offline", "offline sightings": "avistamentos offline", waiting: "aguardando", "Scores last updated": "Pontuações atualizadas",
-    "Live Rankings": "Classificação ao vivo", "My Collection": "Minha coleção", "My Group": "Meu grupo", "Identify an Animal": "Identificar um animal",
+    "Live Rankings": "Classificação ao vivo", "My Collection": "Minha coleção", "My Group": "Meu grupo", "Identify an Animal": "Identificar um animal", Progress: "Progresso",
   },
   de: {
     Home: "Start", Spot: "Entdecken", Rankings: "Rangliste", Collection: "Sammlung", Group: "Gruppe",
@@ -122,7 +122,7 @@ const CATALOGS: Partial<Record<LanguageCode, Readonly<Record<string, string>>>> 
     "Progress & Achievements": "Fortschritt und Erfolge", "Can't find your animal?": "Findest du dein Tier nicht?", "Host Dashboard": "Gastgeber-Dashboard", "End the game for everyone?": "Das Spiel für alle beenden?", "Could not end the game": "Das Spiel konnte nicht beendet werden", "End Game": "Spiel beenden",
     "Search animals…": "Tiere suchen…", All: "Alle", "Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.": "Wähle eine Art und mache ein Live-Foto. Nur KI-bestätigte Sichtungen bringen Ranglistenpunkte.", "No animals match that search.": "Keine Tiere passen zu dieser Suche.", "Take a photo and let AI identify the species.": "Mach ein Foto und lass die KI die Art bestimmen.",
     Offline: "Offline", "everything you do is saved on your phone": "alles wird auf deinem Handy gespeichert", "Syncing": "Synchronisiere", "offline sighting": "Offline-Sichtung", "offline sightings": "Offline-Sichtungen", waiting: "ausstehend", "Scores last updated": "Punktestand zuletzt aktualisiert",
-    "Live Rankings": "Live-Rangliste", "My Collection": "Meine Sammlung", "My Group": "Meine Gruppe", "Identify an Animal": "Tier bestimmen",
+    "Live Rankings": "Live-Rangliste", "My Collection": "Meine Sammlung", "My Group": "Meine Gruppe", "Identify an Animal": "Tier bestimmen", Progress: "Fortschritt",
   },
   zh: {
     Home: "首页", Spot: "发现", Rankings: "排行榜", Collection: "收藏", Group: "小组",
@@ -137,7 +137,7 @@ const CATALOGS: Partial<Record<LanguageCode, Readonly<Record<string, string>>>> 
     "Progress & Achievements": "进度与成就", "Can't find your animal?": "找不到要找的动物？", "Host Dashboard": "主持人面板", "End the game for everyone?": "要为所有人结束游戏吗？", "Could not end the game": "无法结束游戏", "End Game": "结束游戏",
     "Search animals…": "搜索动物…", All: "全部", "Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.": "选择一个物种并拍摄现场照片。只有经AI验证的发现才能获得排行榜积分。", "No animals match that search.": "没有符合搜索条件的动物。", "Take a photo and let AI identify the species.": "拍一张照片，让AI识别物种。",
     Offline: "离线", "everything you do is saved on your phone": "您的操作都会保存在手机上", "Syncing": "正在同步", "offline sighting": "条离线发现", "offline sightings": "条离线发现", waiting: "等待中", "Scores last updated": "分数上次更新于",
-    "Live Rankings": "实时排行榜", "My Collection": "我的收藏", "My Group": "我的小组", "Identify an Animal": "识别动物",
+    "Live Rankings": "实时排行榜", "My Collection": "我的收藏", "My Group": "我的小组", "Identify an Animal": "识别动物", Progress: "进度",
   },
   ja: {
     Home: "ホーム", Spot: "発見", Rankings: "ランキング", Collection: "コレクション", Group: "グループ",
@@ -152,7 +152,7 @@ const CATALOGS: Partial<Record<LanguageCode, Readonly<Record<string, string>>>> 
     "Progress & Achievements": "進行状況と実績", "Can't find your animal?": "探している動物が見つかりませんか？", "Host Dashboard": "ホスト画面", "End the game for everyone?": "全員のゲームを終了しますか？", "Could not end the game": "ゲームを終了できませんでした", "End Game": "ゲームを終了",
     "Search animals…": "動物を検索…", All: "すべて", "Tap a species, then take a live photo. Only AI-verified sightings score points on the leaderboard.": "種類を選び、撮影してください。AIが確認した発見のみランキングに加算されます。", "No animals match that search.": "検索に一致する動物はありません。", "Take a photo and let AI identify the species.": "写真を撮ってAIに種類を識別させましょう。",
     Offline: "オフライン", "everything you do is saved on your phone": "操作内容はすべて端末に保存されます", "Syncing": "同期中", "offline sighting": "件のオフライン発見", "offline sightings": "件のオフライン発見", waiting: "待機中", "Scores last updated": "スコア更新：",
-    "Live Rankings": "リアルタイムランキング", "My Collection": "コレクション", "My Group": "自分のグループ", "Identify an Animal": "動物を識別",
+    "Live Rankings": "リアルタイムランキング", "My Collection": "コレクション", "My Group": "自分のグループ", "Identify an Animal": "動物を識別", Progress: "進行状況",
   },
 };
 
